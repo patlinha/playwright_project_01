@@ -1,0 +1,3 @@
+INFO     LoginPage:utils.py:16 Execution Action navigate_to with arguments ()
+ERROR    LoginPage:utils.py:22 Action Failed navigate_to with arguments ()
+INFO     venv:utils.py:16 closing browser

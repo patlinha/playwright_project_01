@@ -4,9 +4,10 @@ import pytest
 
 from python_project.helper.config import URL
 from python_project.helper.utils import log_message, LogLevel
+from python_project.helper.validation import AppValidation
 from python_project.page_objects.login_page import LoginPage
 from python_project.helper.config import URL
-
+from python_project.page_objects.main_page import MainPage
 
 
 @pytest.fixture()
@@ -26,3 +27,13 @@ def setup_load_page(setup_playwright):
     login_page.navigate_to(URL)
     log_message(logger, f"navigate to {URL}", level=LogLevel.INFO)
     yield login_page
+
+@pytest.fixture()
+def setup_all_pages(setup_playwright):
+    login_page = LoginPage(setup_playwright)
+    main_page = MainPage(setup_playwright)
+    yield login_page, main_page
+
+@pytest.fixture()
+def validation(setup_all_pages):
+    yield AppValidation(setup_all_pages)
